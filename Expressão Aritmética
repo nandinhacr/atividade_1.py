@@ -1,0 +1,47 @@
+from graphviz import Digraph
+
+# Classe para o nó da árvore
+class Node:
+    def __init__(self, valor, esquerda=None, direita=None):
+        self.valor = valor
+        self.esquerda = esquerda
+        self.direita = direita
+
+# Monta a árvore fixa ((7+3) * (5-2))
+def const_arvore_fixa():
+    # folhas
+    n7 = Node("7")
+    n3 = Node("3")
+    n5 = Node("5")
+    n2 = Node("2")
+
+    # internos
+    plus = Node("+", n7, n3)
+    minus = Node("-", n5, n2)
+
+    # raiz
+    root = Node("*", plus, minus)
+    return root
+
+# Visualiza com Graphviz
+def visualize_arvore(root, filename="arvore_fixa"):
+    dot = Digraph()
+
+    def add_nodes_edges(node):
+        if node is None:
+            return
+        dot.node(str(id(node)), node.valor)
+        if node.esquerda:
+            dot.edge(str(id(node)), str(id(node.esquerda)))
+            add_nodes_edges(node.esquerda)
+        if node.direita:
+            dot.edge(str(id(node)), str(id(node.direita)))
+            add_nodes_edges(node.direita)
+
+    add_nodes_edges(root)
+    dot.render(filename, format="png", view=True)
+    
+
+if __name__ == "__main__":
+    arvore = const_arvore_fixa()
+    visualize_arvore(arvore)
